@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated Google user profile stored in isolated private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google account.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google profile avatar URL.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile sign-in update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Per-user lecture completion and last opened slide progress for the 34-lecture NTPC series.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedLectures": {
+          "type": "array",
+          "description": "Bounded array (max 34) of completed lecture numbers 1..34."
+        },
+        "lastOpenedLecture": {
+          "type": "integer",
+          "description": "Most recently opened lecture number (1..34)."
+        },
+        "lastSlideByLecture": {
+          "type": "object",
+          "description": "Map of lecture number keys to last viewed slide numbers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when progress record was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest progress update."
+        }
+      },
+      "required": [
+        "uid",
+        "completedLectures",
+        "lastOpenedLecture",
+        "lastSlideByLecture",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Isolated private Google account profile (docId='profile') readable and writable only by the owner."
+    },
+    "/users/{userId}/progress/{seriesId}": {
+      "schema": {
+        "$ref": "#/entities/UserProgress"
+      },
+      "description": "Private per-user lecture learning progress document (seriesId='ntpc_2026_27')."
+    }
+  }
+}

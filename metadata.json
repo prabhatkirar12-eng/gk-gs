@@ -1,0 +1,8 @@
+{
+  "name": "Remix Parmar GK/GS — Hindi Visual Learning Platform",
+  "description": "Comprehensive Hindi visual presentations, diagrams, timelines, and revision decks covering all 34 lectures of the Parmar SSC Railway NTPC GK GS PYQ Series 2026-27.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E13F77" />
+      <stop offset="52%" stop-color="#C82962" />
+      <stop offset="100%" stop-color="#87143E" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDFB" />
+      <stop offset="100%" stop-color="#FFEAF1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="14" y="14" width="484" height="484" rx="100" stroke="#FFB3C6" stroke-opacity="0.35" stroke-width="6" />
+
+  <!-- Subtle warm glow -->
+  <circle cx="256" cy="230" r="168" fill="#FF7EA9" fill-opacity="0.22" />
+
+  <!-- Open Book Base -->
+  <path
+    d="M110 170C110 154 123 142 139 144C178 148 220 162 256 184C292 162 334 148 373 144C389 142 402 154 402 170V344C402 359 390 371 375 372C334 375 292 387 256 408C220 387 178 375 137 372C122 371 110 359 110 344V170Z"
+    fill="url(#cardGrad)"
+  />
+  <!-- Book center spine shadow -->
+  <path d="M256 184V408" stroke="#E5B7C8" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Left page lines (Hindi Study Notes) -->
+  <rect x="144" y="206" width="84" height="14" rx="7" fill="#C82962" fill-opacity="0.85" />
+  <rect x="144" y="238" width="72" height="12" rx="6" fill="#0F766E" fill-opacity="0.72" />
+  <rect x="144" y="268" width="80" height="12" rx="6" fill="#513342" fill-opacity="0.32" />
+  <rect x="144" y="298" width="60" height="12" rx="6" fill="#513342" fill-opacity="0.24" />
+
+  <!-- Right page: 5-Option Postmortem Badge -->
+  <circle cx="328" cy="242" r="44" fill="#FFF0F5" stroke="#C82962" stroke-width="6" />
+  <path
+    d="M310 243L322 255L347 229"
+    stroke="#136F4B"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="288" y="302" width="80" height="12" rx="6" fill="#4338CA" fill-opacity="0.75" />
+  <rect x="296" y="328" width="64" height="10" rx="5" fill="#513342" fill-opacity="0.3" />
+
+  <!-- Top Golden Star / Offline Spark -->
+  <path
+    d="M256 64L269 101L306 114L269 127L256 164L243 127L206 114L243 101L256 64Z"
+    fill="url(#goldGrad)"
+  />
+</svg>
