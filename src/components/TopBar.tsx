@@ -5,7 +5,7 @@ import type { User } from 'firebase/auth';
 import type { EffectiveDeviceLayout } from '../utils/readingLayout';
 import { PWAInstallButton } from './PWAInstallButton';
 
-export type AppView = 'home' | 'lectures' | 'viewer' | 'progress';
+export type AppView = 'home' | 'lectures' | 'viewer' | 'progress' | 'atlas';
 
 interface TopBarProps {
   activeView: AppView;
@@ -27,6 +27,7 @@ interface TopBarProps {
 const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'home', label: 'होम' },
   { id: 'lectures', label: 'सभी लेक्चर' },
+  { id: 'atlas', label: 'भूगोल एटलस' },
   { id: 'viewer', label: 'स्लाइड व PYQ' },
   { id: 'progress', label: 'मेरी प्रगति' },
 ];

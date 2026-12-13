@@ -23,6 +23,7 @@ import { HomeView } from './components/HomeView';
 import { LecturesView } from './components/LecturesView';
 import { PresentationViewer } from './components/PresentationViewer';
 import { ProgressView } from './components/ProgressView';
+import { GeographyVisualAtlasView } from './components/GeographyVisualAtlasView';
 import { AskAiDrawer, buildSlideContext } from './components/AskAiDrawer';
 import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PWAInstallModal } from './components/PWAInstallModal';
@@ -612,6 +613,13 @@ export default function App() {
                   onAddAiQuestions={handleAddAiQuestions}
                   onOpenAskAi={handleOpenAskAi}
                   effectiveLayout={effectiveLayout}
+                />
+              )}
+
+              {activeView === 'atlas' && (
+                <GeographyVisualAtlasView
+                  onOpenLecture={handleOpenLecture}
+                  onOpenAskAi={handleOpenAskAi}
                 />
               )}
 

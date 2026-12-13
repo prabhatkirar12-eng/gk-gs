@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Home, Layers, Sparkles } from 'lucide-react';
+import { BarChart3, BookOpen, Compass, Home, Layers, Sparkles } from 'lucide-react';
 import type { AppView } from './TopBar';
 
 interface AndroidBottomNavProps {
@@ -12,7 +12,8 @@ interface AndroidBottomNavProps {
 const ITEMS: { id: AppView; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'होम', icon: Home },
   { id: 'lectures', label: 'लेक्चर', icon: Layers },
-  { id: 'viewer', label: 'पढ़ें/PYQ', icon: BookOpen },
+  { id: 'atlas', label: 'एटलस', icon: Compass },
+  { id: 'viewer', label: 'पढ़ें', icon: BookOpen },
   { id: 'progress', label: 'प्रगति', icon: BarChart3 },
 ];
 
